@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="az" manifest="cache.manifest">
 
@@ -87,12 +86,15 @@
     }
 
     .btn-container {
-      text-align: center;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
       margin-bottom: 22px;
     }
 
     #jeilbrek {
-      width: 220px;
+      width: 200px;
       padding: 15px 25px;
       border: none;
       border-radius: 10px;
@@ -107,6 +109,25 @@
     #jeilbrek:hover {
       transform: translateY(-2px);
       box-shadow: 0 8px 25px rgba(255,255,255,.15);
+    }
+
+    #cacheBtn {
+      width: 200px;
+      padding: 15px 25px;
+      border: 1px solid #555;
+      border-radius: 10px;
+      background: #222;
+      color: #fff;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    #cacheBtn:hover {
+      background: #333;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255,255,255,.1);
     }
 
     .main-layout {
@@ -170,6 +191,10 @@
       #console {
         min-height: 220px;
       }
+
+      #jeilbrek, #cacheBtn {
+        width: 100%;
+      }
     }
   </style>
 </head>
@@ -198,6 +223,7 @@
 
     <div class="btn-container">
       <button id="jeilbrek" type="button">BAŞLAT</button>
+      <button id="cacheBtn" type="button">CACHE YAP</button>
     </div>
 
     <div class="main-layout">
@@ -217,10 +243,59 @@
 
   </div>
 
-  <!-- JavaScript faylları da cache.manifest-də olmalıdır -->
+  <!-- Proqram Faylları -->
   <script src="src/main.js"></script>
   <script src="includes/script.js"></script>
 
+  <!-- Keşləmə İdarəetmə Kodu -->
+  <script>
+    var cacheBtn = document.getElementById('cacheBtn');
+    var consoleBox = document.getElementById('console');
+
+    // CACHE YAP düyməsinə kliklədikdə
+    if (cacheBtn) {
+      cacheBtn.addEventListener('click', function() {
+        if (window.applicationCache) {
+          consoleBox.innerHTML = "Keşləmə prosesi başladıldı...\nLütfən gözləyin...";
+          try {
+            window.applicationCache.update();
+          } catch (e) {
+            consoleBox.innerHTML = "Xəta yarandı və ya keş artıq yenilənib.";
+          }
+        } else {
+          consoleBox.innerHTML = "Bu brauzer AppCache sistemini dəstəkləmir.";
+        }
+      });
+    }
+
+    // Keş Hadisələrinin Ekran Terminalında Göstərilməsi
+    if (window.applicationCache) {
+      var appCache = window.applicationCache;
+
+      appCache.addEventListener('downloading', function() {
+        consoleBox.innerHTML = "Fayllar keşə yüklənir...\nSəhifəni bağlamayın!";
+      }, false);
+
+      appCache.addEventListener('progress', function(e) {
+        if (e.lengthComputable) {
+          consoleBox.innerHTML = "Yüklənir: " + e.loaded + " / " + e.total + " fayl";
+        }
+      }, false);
+
+      appCache.addEventListener('cached', function() {
+        consoleBox.innerHTML = "ƏLA! Bütün fayllar uğurla keşləndi.\nArtıq interneti söndürə bilərsiniz.";
+      }, false);
+
+      appCache.addEventListener('updateready', function() {
+        consoleBox.innerHTML = "Yeni versiya keşə yazıldı!\nSəhifə yenilənir...";
+        window.location.reload();
+      }, false);
+
+      appCache.addEventListener('error', function() {
+        consoleBox.innerHTML = "XƏTA: Keş yüklənə bilmədi!\nManifest faylını və fayl yollarını yoxlayın.";
+      }, false);
+    }
+  </script>
+
 </body>
 </html>
-
