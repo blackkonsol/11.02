@@ -1,8 +1,11 @@
+```html
 <!DOCTYPE html>
 <html lang="az" manifest="cache.manifest">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>CampNou Playstation Servis Sabirabad</title>
 
   <style>
@@ -107,8 +110,8 @@
     }
 
     .main-layout {
-      width: 100% !important;
-      height: auto !important;
+      width: 100%;
+      height: auto;
       min-height: 310px;
       display: flex;
       gap: 15px;
@@ -194,7 +197,7 @@
     </div>
 
     <div class="btn-container">
-      <button id="jeilbrek">BAŞLAT</button>
+      <button id="jeilbrek" type="button">BAŞLAT</button>
     </div>
 
     <div class="main-layout">
@@ -214,8 +217,10 @@
 
   </div>
 
+  <!-- JavaScript faylları da cache.manifest-də olmalıdır -->
   <script src="src/main.js"></script>
   <script src="includes/script.js"></script>
 
 </body>
 </html>
+```
